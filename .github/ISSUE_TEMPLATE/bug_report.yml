@@ -1,0 +1,82 @@
+name: Bug Report
+description: A crash, a machine misbehaving, a missing recipe, a rendering glitch — anything broken.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. The more precise the report, the faster it gets fixed.
+
+  - type: input
+    id: forgewright-version
+    attributes:
+      label: Forgewright version
+      description: Shown in the in-game mods list, or in the `.jar` filename.
+      placeholder: "e.g. forgewright-0.4.1"
+    validations:
+      required: true
+
+  - type: input
+    id: neoforge-version
+    attributes:
+      label: NeoForge version
+      placeholder: "e.g. 26.1.13"
+    validations:
+      required: true
+
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      placeholder: "e.g. 26.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps so we can see the bug ourselves. Screenshots of the setup help a lot for machine/multiblock issues.
+      placeholder: |
+        1. Place a ...
+        2. Connect ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log file / crash report
+      description: |
+        Attach `latest.log` by dragging the file into this box, or paste a link from [mclo.gs](https://mclo.gs). If the game crashed, include the crash report too.
+        Logs live in your instance's `logs/` folder; crash reports in `crash-reports/`.
+    validations:
+      required: true
+
+  - type: input
+    id: other-mods
+    attributes:
+      label: Other installed mods
+      description: List the other mods you have installed, or write "none". If you can, check whether the bug still happens with only Forgewright installed — that narrows things down enormously.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this hasn't been reported yet.
+          required: true
+        - label: I'm on the latest version of Forgewright available for my Minecraft version.
+          required: true
